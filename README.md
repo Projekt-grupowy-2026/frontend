@@ -21,4 +21,16 @@ Szczegółowy opis roli repozytorium w projekcie znajduje się w katalogu [`docs
 
 ## Stack technologiczny
 
-Do ustalenia przez zespół.
+Aplikacja jest SPA (bez renderowania po stronie serwera): cały interfejs jest za logowaniem przez Keycloak, a dane i logikę biznesową trzyma backend.
+
+| Obszar | Technologia |
+|---|---|
+| Język | TypeScript 7.0 |
+| Biblioteka interfejsu | React 19 |
+| Build i serwer deweloperski | Vite 8 |
+| Linter | Oxlint |
+| Środowisko uruchomieniowe | Node.js 26 LTS |
+| Menedżer pakietów | pnpm 10 |
+| Logowanie | Keycloak (OIDC) - ustalony w ADR 0001 backendu |
+
+Wersje główne według stanu na 2026-12-04. Pozostałe biblioteki (routing, komponenty UI, mapa, komunikacja z API, testy) ustalimy w trakcie prac.
