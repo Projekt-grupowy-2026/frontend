@@ -20,6 +20,7 @@ Aplikacja webowa systemu logistycznego – interfejs dla **dyspozytora** oraz **
 - [Rola repozytorium w projekcie](docs/README.md)
 - [Architektura aplikacji](docs/architektura.md)
 - [Status prac](docs/status.md)
+- [ADR 0001: Biblioteki aplikacji](docs/adr/0001-biblioteki-aplikacji.md)
 
 ## Stack technologiczny
 

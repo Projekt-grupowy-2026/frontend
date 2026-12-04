@@ -76,6 +76,6 @@ Dyspozytor tworzy kurs z przystankami i godzinami odjazdów, a następnie śledz
 
 ## 6. Do ustalenia
 
-- Biblioteki: routing, komponenty UI, mapa, komunikacja z API, testy (podstawowy stack jest w [README](../README.md#stack-technologiczny)).
+- Biblioteki: routing, komponenty UI, mapa, komunikacja z API, testy. Propozycja jest w [ADR 0001](adr/0001-biblioteki-aplikacji.md) i czeka na zatwierdzenie przez zespół.
 - Sposób odbierania aktualizacji na żywo (odpytywanie / WebSocket).
 - Układ i wygląd ekranów (makiety UI).
