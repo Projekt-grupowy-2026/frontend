@@ -1,6 +1,6 @@
 # ADR 0001: Biblioteki aplikacji webowej
 
-- **Status:** proponowana
+- **Status:** zaakceptowana
 - **Data:** 2026-12-04
 
 ## Kontekst
