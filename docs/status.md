@@ -37,3 +37,8 @@ Prace nad frontendem ruszyły 04.12.2026, około dwóch tygodni po planowanym st
 - [ ] Formularz trasy: nazwa, uporządkowane punkty, planowane czasy, postoje.
 - [ ] Zapis trasy przez API i lista utworzonych planów (zależy od backendu, [#10](https://github.com/Projekt-grupowy-2026/backend/issues/10)).
 - [ ] Wybór kierowcy i przypisanie mu planu trasy (zależy od backendu, [#11](https://github.com/Projekt-grupowy-2026/backend/issues/11)).
+
+## Jak aktualizować ten plik
+
+- Po każdym zmergowanym pull requeście i przed każdym odbiorem etapu.
+- Commit: `docs: update status`.
