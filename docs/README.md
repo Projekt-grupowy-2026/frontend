@@ -76,6 +76,6 @@ Dyspozytor tworzy kurs z przystankami i godzinami odjazdów, a następnie śledz
 
 ## 6. Do ustalenia
 
-- Stack technologiczny (framework, biblioteka map).
+- Biblioteki: routing, komponenty UI, mapa, komunikacja z API, testy (podstawowy stack jest w [README](../README.md#stack-technologiczny)).
 - Sposób odbierania aktualizacji na żywo (odpytywanie / WebSocket).
 - Układ i wygląd ekranów (makiety UI).

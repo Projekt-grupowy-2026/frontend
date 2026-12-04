@@ -17,7 +17,9 @@ Aplikacja webowa systemu logistycznego – interfejs dla **dyspozytora** oraz **
 
 ## Dokumentacja
 
-Szczegółowy opis roli repozytorium w projekcie znajduje się w katalogu [`docs/`](docs/).
+- [Rola repozytorium w projekcie](docs/README.md)
+- [Architektura aplikacji](docs/architektura.md)
+- [Status prac](docs/status.md)
 
 ## Stack technologiczny
 
