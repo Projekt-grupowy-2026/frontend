@@ -1,6 +1,6 @@
 # Status prac – frontend
 
-**Ostatnia aktualizacja:** 2026-12-04
+**Ostatnia aktualizacja:** 2026-12-09
 
 ## Podsumowanie
 
@@ -19,15 +19,16 @@ Prace nad frontendem ruszyły 04.12.2026, około dwóch tygodni po planowanym st
 
 ## Etap 1 – zadania frontendu
 
-- [ ] Makiety widoków: lista tras, formularz tworzenia trasy, przydział kierowcy, mapa monitorowania.
-- [ ] Wybór biblioteki map i prototyp: punkty A–B–C i znacznik pojazdu na danych przykładowych.
+- [x] Makiety widoków: lista tras, formularz trasy, przydział kierowcy, mapa monitorowania, szczegóły przejazdu, wersja na telefon ([makiety](https://claude.ai/artifact/Cq6gkDH4a83APLQ2RYWYTz)) (09.12).
+- [x] Wybór biblioteki map: MapLibre GL JS z kafelkami OpenFreeMap, [ADR 0001](adr/0001-biblioteki-aplikacji.md) (04.12).
+- [ ] Prototyp mapy: punkty A–B–C i znacznik pojazdu na danych przykładowych.
 - [ ] Uzgodnienie z backendem pól danych do formularzy i widoków (zależy od kontraktu API, backend [#5](https://github.com/Projekt-grupowy-2026/backend/issues/5)).
 
 ## Etap 2 – zadania frontendu
 
 - [x] Projekt webowy: Vite, React, TypeScript, Oxlint, pnpm (04.12).
 - [x] Układ folderów i zasady importów, opisane w [architektura.md](architektura.md) (04.12).
-- [ ] Nawigacja i podstawowy układ panelu dyspozytora (wymaga wyboru biblioteki routingu).
+- [ ] Nawigacja i podstawowy układ panelu dyspozytora (TanStack Router, [ADR 0001](adr/0001-biblioteki-aplikacji.md)).
 - [ ] Ekran logowania przez Keycloak (zależy od backendu, [#8](https://github.com/Projekt-grupowy-2026/backend/issues/8)).
 - [ ] Wywołanie testowego endpointu serwera (zależy od backendu, [#9](https://github.com/Projekt-grupowy-2026/backend/issues/9)).
 - [ ] Wyświetlenie listy tras lub danych przykładowych z API.
