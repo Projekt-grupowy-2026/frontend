@@ -14,7 +14,7 @@ Cele:
 src/
 ├─ app/          spina aplikację: główny komponent, później router i providery
 ├─ features/     funkcje biznesowe, każda w swoim folderze
-├─ components/   wspólne komponenty (przyciski, pola, layout)
+├─ components/   wspólne komponenty (w ui/ komponenty z shadcn/ui)
 ├─ hooks/        wspólne hooki
 ├─ lib/          skonfigurowane biblioteki (np. klient HTTP)
 ├─ config/       zmienne środowiskowe i stałe
@@ -64,15 +64,33 @@ Wynikają z tego trzy zasady:
 
 1. **Kod wspólny nie importuje z `features/` ani z `app/`.** Inaczej np. wspólny przycisk zależałby od planowania tras.
 2. **Funkcja nie importuje innej funkcji.** Jeśli dwie funkcje potrzebują tego samego, przenosimy to do kodu wspólnego. Ekran, który łączy kilka funkcji, składamy w `app/`.
-3. **Wewnątrz funkcji używamy importów względnych** (`./components/route-form`), a spoza niej skrótu `@/` (`@/components/button`).
+3. **Wewnątrz funkcji używamy importów względnych** (`./components/route-form`), a spoza niej skrótu `@/` (`@/components/ui/button`).
 
 Zasady 1 i 2 sprawdza Oxlint (`pnpm lint`, konfiguracja w [`.oxlintrc.json`](../.oxlintrc.json)). Nie wyłapie importu między funkcjami zapisanego ścieżką względną (`../monitoring/...`), więc takie przypadki sprawdzamy w review.
 
 ## 4. Skrót `@/`
 
-`@/` oznacza folder `src/`, np. `@/components/button` to `src/components/button.tsx`. Skrót jest ustawiony w dwóch miejscach: w [`vite.config.ts`](../vite.config.ts) (dla budowania) i w [`tsconfig.app.json`](../tsconfig.app.json) (dla sprawdzania typów).
+`@/` oznacza folder `src/`, np. `@/components/ui/button` to `src/components/ui/button.tsx`. Skrót jest ustawiony w trzech miejscach: w [`vite.config.ts`](../vite.config.ts) (dla budowania), w [`tsconfig.app.json`](../tsconfig.app.json) (dla sprawdzania typów) i w [`tsconfig.json`](../tsconfig.json) (dla komendy `shadcn`).
 
-## 5. Nazewnictwo
+## 5. Komponenty UI (shadcn/ui)
+
+Podstawowe komponenty (przycisk, pole, lista wyboru, okno dialogowe, tabela) bierzemy z [shadcn/ui](https://ui.shadcn.com). Dlaczego ta biblioteka, opisuje [ADR 0001](adr/0001-biblioteki-aplikacji.md).
+
+```
+pnpm shadcn add button
+```
+
+Komenda kopiuje kod komponentu do `src/components/ui/button.tsx`. Od tej chwili to nasz kod, a importujemy go przez `@/components/ui/button`.
+
+1. **Komponenty dodajemy komendą, a nie kopiujemy ze strony.** Komenda bierze wersję zgodną z naszą konfiguracją w [`components.json`](../components.json) (styl `base-nova`, komponenty na Base UI, ikony lucide-react) i poprawia ścieżki importów.
+2. **Kolory pochodzą z naszych tokenów** w [`src/index.css`](../src/index.css). Klasy takie jak `bg-primary` czy `border-input` od razu dają kolory z makiet, więc komponentów nie trzeba przerabiać.
+3. **Komponenty w `components/ui/` wolno zmieniać**, jeśli wygląd ma się zgadzać z makietą. Zmianę opisujemy w PR.
+4. **Po każdym `shadcn add` sprawdzamy `git diff`.** Komenda czasem doinstalowuje paczki albo dopisuje style do `src/index.css`.
+5. **Nie uruchamiamy `shadcn init`.** Projekt jest już skonfigurowany, a `init` nadpisałby nasze tokeny.
+
+Komponenty złożone z kilku podstawowych trzymamy obok: wspólne (np. układ panelu) w `src/components/`, a potrzebne tylko jednej funkcji w jej folderze `components/`.
+
+## 6. Nazewnictwo
 
 | Co | Zasada | Przykład |
 |---|---|---|
@@ -84,7 +102,7 @@ Zasady 1 i 2 sprawdza Oxlint (`pnpm lint`, konfiguracja w [`.oxlintrc.json`](../
 
 Nazwy plików piszemy małymi literami także dlatego, że Windows nie rozróżnia wielkości liter, a Linux (CI) tak. Plik `App.tsx` importowany jako `app` działa na Windowsie, ale nie przejdzie builda.
 
-## 6. Dodawanie nowej funkcji
+## 7. Dodawanie nowej funkcji
 
 1. Utwórz folder `src/features/<nazwa>/`.
 2. Dodaj w nim tylko potrzebne podfoldery (`components/`, `api/` itd.).
