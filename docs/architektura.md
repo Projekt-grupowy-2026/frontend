@@ -21,6 +21,7 @@ src/
 ├─ types/        wspólne typy
 ├─ utils/        wspólne funkcje pomocnicze
 ├─ assets/       obrazy, fonty
+├─ index.css     style globalne i tokeny Tailwinda
 └─ main.tsx      punkt wejścia aplikacji
 ```
 
