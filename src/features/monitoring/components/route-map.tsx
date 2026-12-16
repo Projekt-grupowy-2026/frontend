@@ -1,16 +1,21 @@
 import { Layer, Map, Source } from '@vis.gl/react-maplibre'
 import '@/lib/maplibre'
-import type { RoutePoint } from '../types/route-point'
+import type { GeoPoint, RoutePoint } from '../types/route-point'
 import { getPointLabels, getRouteBounds, toLngLat } from '../utils/route-points'
 import { RoutePointMarker } from './route-point-marker'
+import { VehicleMarker } from './vehicle-marker'
 
 const MAP_STYLE_URL = 'https://tiles.openfreemap.org/styles/positron'
 
 type RouteMapProps = {
   points: RoutePoint[]
+  vehicle?: {
+    position: GeoPoint
+    driverName: string
+  }
 }
 
-export function RouteMap({ points }: RouteMapProps) {
+export function RouteMap({ points, vehicle }: RouteMapProps) {
   const labels = getPointLabels(points)
   const routeLine = {
     type: 'Feature' as const,
@@ -35,6 +40,7 @@ export function RouteMap({ points }: RouteMapProps) {
       {points.map((point, index) => (
         <RoutePointMarker key={point.id} point={point} label={labels[index]} />
       ))}
+      {vehicle && <VehicleMarker position={vehicle.position} driverName={vehicle.driverName} />}
     </Map>
   )
 }

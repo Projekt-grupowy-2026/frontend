@@ -1,4 +1,4 @@
-import type { RoutePoint } from '../types/route-point'
+import type { GeoPoint, RoutePoint } from '../types/route-point'
 
 export type LngLat = [longitude: number, latitude: number]
 
@@ -26,4 +26,25 @@ export function getPointLabels(points: RoutePoint[]): string[] {
     stopCount += 1
     return String.fromCharCode('A'.charCodeAt(0) + stopCount)
   })
+}
+
+export function getPositionAlongRoute(points: RoutePoint[], progress: number): GeoPoint | null {
+  if (points.length === 0) {
+    return null
+  }
+  if (points.length === 1) {
+    return points[0].location
+  }
+
+  const segmentCount = points.length - 1
+  const scaledProgress = Math.min(Math.max(progress, 0), 1) * segmentCount
+  const segmentIndex = Math.min(Math.floor(scaledProgress), segmentCount - 1)
+  const fraction = scaledProgress - segmentIndex
+  const from = points[segmentIndex].location
+  const to = points[segmentIndex + 1].location
+
+  return {
+    latitude: from.latitude + (to.latitude - from.latitude) * fraction,
+    longitude: from.longitude + (to.longitude - from.longitude) * fraction,
+  }
 }
