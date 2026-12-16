@@ -1,6 +1,6 @@
 # Status prac – frontend
 
-**Ostatnia aktualizacja:** 2026-12-09
+**Ostatnia aktualizacja:** 2026-12-16
 
 ## Podsumowanie
 
@@ -21,7 +21,7 @@ Prace nad frontendem ruszyły 04.12.2026, około dwóch tygodni po planowanym st
 
 - [x] Makiety widoków: lista tras, formularz trasy, przydział kierowcy, mapa monitorowania, szczegóły przejazdu, wersja na telefon ([makiety](https://claude.ai/artifact/Cq6gkDH4a83APLQ2RYWYTz)) (09.12).
 - [x] Wybór biblioteki map: MapLibre GL JS z kafelkami OpenFreeMap, [ADR 0001](adr/0001-biblioteki-aplikacji.md) (04.12).
-- [ ] Prototyp mapy: punkty A–B–C i znacznik pojazdu na danych przykładowych.
+- [x] Prototyp mapy: punkty A–B–C i znacznik pojazdu na danych przykładowych, w `src/features/monitoring/` (16.12).
 - [ ] Uzgodnienie z backendem pól danych do formularzy i widoków (zależy od kontraktu API, backend [#5](https://github.com/Projekt-grupowy-2026/backend/issues/5)).
 
 ## Etap 2 – zadania frontendu
