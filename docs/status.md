@@ -1,6 +1,6 @@
 # Status prac – frontend
 
-**Ostatnia aktualizacja:** 2026-12-17
+**Ostatnia aktualizacja:** 2026-12-18
 
 ## Podsumowanie
 
@@ -31,7 +31,7 @@ Prace nad frontendem ruszyły 04.12.2026, około dwóch tygodni po planowanym st
 - [x] Tailwind CSS z kolorami i fontem z makiet oraz konfiguracja shadcn/ui (16.12).
 - [x] Nawigacja i podstawowy układ panelu dyspozytora: menu boczne, wersja na telefon i ekrany z makiet jako puste strony (TanStack Router, [ADR 0001](adr/0001-biblioteki-aplikacji.md)) (17.12).
 - [ ] Ekran logowania przez Keycloak (zależy od backendu, [#8](https://github.com/Projekt-grupowy-2026/backend/issues/8)).
-- [ ] Wywołanie testowego endpointu serwera (zależy od backendu, [#9](https://github.com/Projekt-grupowy-2026/backend/issues/9)).
+- [x] Wywołanie testowego endpointu serwera: wskaźnik w menu bocznym pokazuje, czy backend działa (`/actuator/health`, TanStack Query) (18.12).
 - [ ] Wyświetlenie listy tras lub danych przykładowych z API.
 
 ## Etap 3 – zadania frontendu
