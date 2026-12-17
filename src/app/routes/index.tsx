@@ -1,14 +1,7 @@
-import { createFileRoute } from '@tanstack/react-router'
-import { SampleTripMap } from '@/features/monitoring/components/sample-trip-map'
+import { createFileRoute, redirect } from '@tanstack/react-router'
 
 export const Route = createFileRoute('/')({
-  component: HomePage,
+  beforeLoad: () => {
+    throw redirect({ to: '/route-plans' })
+  },
 })
-
-function HomePage() {
-  return (
-    <div className="fixed inset-0">
-      <SampleTripMap />
-    </div>
-  )
-}
