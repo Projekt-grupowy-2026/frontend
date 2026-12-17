@@ -1,4 +1,5 @@
 import { createRootRoute, Link, Outlet } from '@tanstack/react-router'
+import { AppSidebar } from '@/components/layout/app-sidebar'
 import { PageHeader } from '@/components/page-header'
 
 export const Route = createRootRoute({
@@ -8,9 +9,12 @@ export const Route = createRootRoute({
 
 function RootLayout() {
   return (
-    <main className="flex min-h-screen flex-col px-10 py-8">
-      <Outlet />
-    </main>
+    <div className="flex min-h-screen">
+      <AppSidebar />
+      <main className="flex min-w-0 flex-1 flex-col px-10 py-8">
+        <Outlet />
+      </main>
+    </div>
   )
 }
 
