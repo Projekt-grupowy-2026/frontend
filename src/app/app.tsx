@@ -1,9 +1,6 @@
-import { SampleTripMap } from '@/features/monitoring/components/sample-trip-map'
+import { RouterProvider } from '@tanstack/react-router'
+import { router } from './router'
 
 export function App() {
-  return (
-    <div style={{ position: 'fixed', inset: 0 }}>
-      <SampleTripMap />
-    </div>
-  )
+  return <RouterProvider router={router} />
 }
