@@ -12,7 +12,7 @@ Cele:
 
 ```
 src/
-├─ app/          spina aplikację: główny komponent, później router i providery
+├─ app/          spina aplikację: router, ekrany (w routes/), później providery
 ├─ features/     funkcje biznesowe, każda w swoim folderze
 ├─ components/   wspólne komponenty (w ui/ komponenty z shadcn/ui)
 ├─ hooks/        wspólne hooki
@@ -90,7 +90,31 @@ Komenda kopiuje kod komponentu do `src/components/ui/button.tsx`. Od tej chwili 
 
 Komponenty złożone z kilku podstawowych trzymamy obok: wspólne (np. układ panelu) w `src/components/`, a potrzebne tylko jednej funkcji w jej folderze `components/`.
 
-## 6. Nazewnictwo
+## 6. Routing (ekrany)
+
+Nawigacją między ekranami zajmuje się [TanStack Router](https://tanstack.com/router). Każdy ekran to plik w `src/app/routes/`, a adres wynika z jego ścieżki:
+
+| Plik | Adres |
+|---|---|
+| `__root.tsx` | wspólny układ wszystkich ekranów (menu, strona 404) |
+| `index.tsx` | `/` (przekierowuje na `/route-plans`) |
+| `route-plans/index.tsx` | `/route-plans` |
+| `route-plans/new.tsx` | `/route-plans/new` |
+| `route-plans/$routePlanId/assign.tsx` | `/route-plans/123/assign` |
+| `monitoring.tsx` | `/monitoring` |
+| `trips/$tripId.tsx` | `/trips/123` |
+
+`$` w nazwie oznacza parametr z adresu. Odczytujemy go przez `Route.useParams()`, np. `const { tripId } = Route.useParams()`.
+
+1. **Nowy ekran to nowy plik w `src/app/routes/`.** Gdy działa `pnpm dev`, wtyczka sama dopisuje go do [`src/app/route-tree.gen.ts`](../src/app/route-tree.gen.ts) i uzupełnia ścieżkę w `createFileRoute`. Wygenerowanego pliku nie edytujemy ręcznie, ale commitujemy go razem z ekranem.
+2. **Po dodaniu ekranu uruchom `pnpm dev`, zanim zrobisz `pnpm build`.** Build najpierw sprawdza typy, a dopiero potem uruchamia Vite, więc bez odświeżonej listy ekranów zgłosi błąd.
+3. **Plik ekranu jest krótki.** Ustawia adres i parametry, a większy widok budujemy w `src/features/<nazwa>/components/` i tylko go tam importujemy.
+4. **Linki robimy przez `<Link to="/monitoring">`** z `@tanstack/react-router`. TypeScript sprawdza adres i parametry, więc literówka jest błędem kompilacji. Link do bieżącej strony dostaje `aria-current="page"`, a style aktywnej pozycji menu są podpięte pod ten atrybut.
+5. **Pozycję menu dodajemy w [`src/components/layout/nav-items.ts`](../src/components/layout/nav-items.ts).** Pojawi się w menu bocznym i w dolnych zakładkach na telefonie.
+
+Każdy ekran ładuje się jako osobny plik dopiero po wejściu na niego, więc ciężkie biblioteki (np. mapa) nie spowalniają reszty panelu. MapLibre waży ok. 1,1 MB, dlatego w [`vite.config.ts`](../vite.config.ts) limit ostrzeżenia o dużym pliku jest podniesiony do 1200 kB.
+
+## 7. Nazewnictwo
 
 | Co | Zasada | Przykład |
 |---|---|---|
@@ -99,13 +123,14 @@ Komponenty złożone z kilku podstawowych trzymamy obok: wspólne (np. układ pa
 | Hooki | zaczynają się od `use` | `useRoutePlans` w pliku `use-route-plans.ts` |
 | Eksporty | nazwane, bez `export default` | `export function RouteForm()` |
 | Testy | obok testowanego pliku | `route-form.test.tsx` |
+| Pliki ekranów | jak wyżej, z wyjątkami wymaganymi przez TanStack Router | `__root.tsx`, `trips/$tripId.tsx` |
 
 Nazwy plików piszemy małymi literami także dlatego, że Windows nie rozróżnia wielkości liter, a Linux (CI) tak. Plik `App.tsx` importowany jako `app` działa na Windowsie, ale nie przejdzie builda.
 
-## 7. Dodawanie nowej funkcji
+## 8. Dodawanie nowej funkcji
 
 1. Utwórz folder `src/features/<nazwa>/`.
 2. Dodaj w nim tylko potrzebne podfoldery (`components/`, `api/` itd.).
 3. To, co przydaje się poza funkcją, przenieś do kodu wspólnego.
-4. Ekran z funkcją podłącz w `app/`.
+4. Ekran z funkcją podłącz plikiem w `src/app/routes/` (sekcja 6).
 5. Przed commitem uruchom `pnpm lint` i `pnpm build`.
