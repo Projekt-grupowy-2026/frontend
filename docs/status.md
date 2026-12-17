@@ -28,6 +28,7 @@ Prace nad frontendem ruszyły 04.12.2026, około dwóch tygodni po planowanym st
 
 - [x] Projekt webowy: Vite, React, TypeScript, Oxlint, pnpm (04.12).
 - [x] Układ folderów i zasady importów, opisane w [architektura.md](architektura.md) (04.12).
+- [x] Tailwind CSS z kolorami i fontem z makiet oraz konfiguracja shadcn/ui (16.12).
 - [ ] Nawigacja i podstawowy układ panelu dyspozytora (TanStack Router, [ADR 0001](adr/0001-biblioteki-aplikacji.md)).
 - [ ] Ekran logowania przez Keycloak (zależy od backendu, [#8](https://github.com/Projekt-grupowy-2026/backend/issues/8)).
 - [ ] Wywołanie testowego endpointu serwera (zależy od backendu, [#9](https://github.com/Projekt-grupowy-2026/backend/issues/9)).
