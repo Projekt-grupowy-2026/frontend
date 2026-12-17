@@ -1,17 +1,15 @@
 import { Link } from '@tanstack/react-router'
+import { AppBrand } from './app-brand'
 import { NAV_ITEMS } from './nav-items'
 
 export function AppSidebar() {
   return (
     <nav
       aria-label="Menu główne"
-      className="sticky top-0 flex h-screen w-58 shrink-0 flex-col gap-6 bg-sidebar px-4 py-6"
+      className="sticky top-0 hidden h-dvh w-58 shrink-0 flex-col gap-6 bg-sidebar px-4 py-6 md:flex"
     >
-      <div className="flex items-center gap-2.5 px-2">
-        <div className="flex size-10 shrink-0 items-center justify-center rounded-md border border-dashed border-sidebar-border bg-sidebar-accent text-xs text-sidebar-muted-foreground">
-          Logo
-        </div>
-        <span className="text-[15px] leading-tight font-bold text-sidebar-accent-foreground">Panel dyspozytora</span>
+      <div className="px-2">
+        <AppBrand />
       </div>
       <ul className="flex flex-col gap-1">
         {NAV_ITEMS.map(({ to, label, icon: Icon }) => (
