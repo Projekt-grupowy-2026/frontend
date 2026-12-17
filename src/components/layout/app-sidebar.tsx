@@ -1,5 +1,6 @@
 import { Link } from '@tanstack/react-router'
 import { AppBrand } from './app-brand'
+import { BackendStatus } from './backend-status'
 import { NAV_ITEMS } from './nav-items'
 
 export function AppSidebar() {
@@ -24,6 +25,9 @@ export function AppSidebar() {
           </li>
         ))}
       </ul>
+      <div className="mt-auto">
+        <BackendStatus />
+      </div>
     </nav>
   )
 }
