@@ -22,6 +22,7 @@ Aplikacja webowa systemu logistycznego – interfejs dla **dyspozytora** oraz **
 - [Status prac](docs/status.md)
 - [Zasady pracy: gałęzie, commity, pull requesty](docs/zasady-pracy.md)
 - [ADR 0001: Biblioteki aplikacji](docs/adr/0001-biblioteki-aplikacji.md)
+- [ADR 0002: Logowanie przez Keycloak](docs/adr/0002-logowanie-keycloak.md)
 
 ## Stack technologiczny
 

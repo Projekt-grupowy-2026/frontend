@@ -1,6 +1,6 @@
 # ADR 0002: Logowanie przez Keycloak
 
-- **Status:** proponowana
+- **Status:** zaakceptowana
 - **Data:** 2026-12-18
 
 ## Kontekst
