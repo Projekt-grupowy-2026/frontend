@@ -1,3 +1,5 @@
+import { userManager } from './auth'
+
 export class ApiError extends Error {
   readonly status: number
 
@@ -8,8 +10,20 @@ export class ApiError extends Error {
   }
 }
 
+async function getAuthHeaders(): Promise<Record<string, string>> {
+  const user = await userManager.getUser()
+
+  if (!user || user.expired) {
+    return {}
+  }
+
+  return { Authorization: `Bearer ${user.access_token}` }
+}
+
 export async function apiGet<T>(path: string): Promise<T> {
-  const response = await fetch(path, { headers: { Accept: 'application/json' } })
+  const response = await fetch(path, {
+    headers: { Accept: 'application/json', ...(await getAuthHeaders()) },
+  })
 
   if (!response.ok) {
     throw new ApiError(response.status, `${response.status} ${response.statusText}`)

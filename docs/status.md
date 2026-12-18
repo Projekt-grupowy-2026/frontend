@@ -30,7 +30,7 @@ Prace nad frontendem ruszyły 04.12.2026, około dwóch tygodni po planowanym st
 - [x] Układ folderów i zasady importów, opisane w [architektura.md](architektura.md) (04.12).
 - [x] Tailwind CSS z kolorami i fontem z makiet oraz konfiguracja shadcn/ui (16.12).
 - [x] Nawigacja i podstawowy układ panelu dyspozytora: menu boczne, wersja na telefon i ekrany z makiet jako puste strony (TanStack Router, [ADR 0001](adr/0001-biblioteki-aplikacji.md)) (17.12).
-- [ ] Ekran logowania przez Keycloak (zależy od backendu, [#8](https://github.com/Projekt-grupowy-2026/backend/issues/8)).
+- [x] Logowanie przez Keycloak: przekierowanie na stronę logowania, token w zapytaniach do API, imię, rola i wylogowanie w menu ([ADR 0002](adr/0002-logowanie-keycloak.md)) (18.12).
 - [x] Wywołanie testowego endpointu serwera: wskaźnik w menu bocznym pokazuje, czy backend działa (`/actuator/health`, TanStack Query) (18.12).
 - [ ] Wyświetlenie listy tras lub danych przykładowych z API.
 

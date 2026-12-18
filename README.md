@@ -15,6 +15,13 @@ Aplikacja webowa systemu logistycznego – interfejs dla **dyspozytora** oraz **
 - [backend](https://github.com/Projekt-grupowy-2026/backend) – serwer i API, z którego korzysta aplikacja.
 - [mobile-app](https://github.com/Projekt-grupowy-2026/mobile-app) – aplikacja mobilna dla kierowcy.
 
+## Uruchomienie lokalne
+
+1. Uruchom backend według instrukcji w [jego repozytorium](https://github.com/Projekt-grupowy-2026/backend). Aplikacja loguje przez jego Keycloaka.
+2. Zainstaluj zależności: `pnpm install`.
+3. Skopiuj plik `.env.example` jako `.env`. Domyślne wartości pasują do lokalnego backendu.
+4. Uruchom `pnpm dev` i wejdź na http://localhost:5173. Testowe konto dyspozytora: `dispatcher1`, hasło `dispatcher1`.
+
 ## Dokumentacja
 
 - [Rola repozytorium w projekcie](docs/README.md)
@@ -22,6 +29,7 @@ Aplikacja webowa systemu logistycznego – interfejs dla **dyspozytora** oraz **
 - [Status prac](docs/status.md)
 - [Zasady pracy: gałęzie, commity, pull requesty](docs/zasady-pracy.md)
 - [ADR 0001: Biblioteki aplikacji](docs/adr/0001-biblioteki-aplikacji.md)
+- [ADR 0002: Logowanie przez Keycloak](docs/adr/0002-logowanie-keycloak.md)
 
 ## Stack technologiczny
 
