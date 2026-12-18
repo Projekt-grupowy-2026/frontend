@@ -13,9 +13,16 @@ export function useCurrentUser() {
   const name = user?.profile.name ?? user?.profile.preferred_username ?? ''
   const roles = user ? getRealmRoles(user.access_token) : []
   const roleLabel = roles.map((role) => ROLE_LABELS[role]).find(Boolean) ?? ''
+  const initials = name
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0].toUpperCase())
+    .join('')
 
   return {
     name,
+    initials,
     roleLabel,
     signOut: () => void signoutRedirect(),
   }
