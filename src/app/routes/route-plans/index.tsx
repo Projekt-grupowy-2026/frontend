@@ -1,10 +1,23 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { PageHeader } from '@/components/page-header'
+import { RoutePlansScreen } from '@/features/planning/components/route-plans-screen'
+import type { RoutePlansDemoState } from '@/features/planning/hooks/use-route-plans'
+
+type RoutePlansSearch = {
+  demo?: RoutePlansDemoState
+}
 
 export const Route = createFileRoute('/route-plans/')({
+  validateSearch: (search: Record<string, unknown>): RoutePlansSearch => {
+    const demo = search.demo
+    if (demo === 'loading' || demo === 'error' || demo === 'empty') {
+      return { demo }
+    }
+    return {}
+  },
   component: RoutePlansPage,
 })
 
 function RoutePlansPage() {
-  return <PageHeader title="Plany tras" description="Tu pojawi się lista planów tras." />
+  const { demo } = Route.useSearch()
+  return <RoutePlansScreen demo={demo} />
 }
