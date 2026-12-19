@@ -43,11 +43,10 @@ W katalogu backendu, w PowerShellu:
 2. Uruchom serwer API:
 
    ```powershell
-   $env:SPRING_PROFILES_ACTIVE = "local"
-   .\gradlew.bat bootRun
+   .\gradlew.bat bootRun "--args=--spring.profiles.active=local"
    ```
 
-   Profil `local` włącza Swagger UI. Serwer działa, gdy w logach pojawi się `Started LogisticsApplication`. Pasek Gradle zatrzymuje się wtedy na około 80% i tak ma być. Terminal zostaje zajęty, dopóki serwer działa.
+   Profil `local` włącza Swagger UI. Przy starcie w logach widać `The following 1 profile is active: "local"`. Serwer działa, gdy pojawi się `Started LogisticsApplication`. Pasek Gradle zatrzymuje się wtedy na około 80% i tak ma być. Terminal zostaje zajęty, dopóki serwer działa.
 
 3. W drugim terminalu, w katalogu frontendu, uruchom `pnpm dev` i wejdź na http://localhost:5173. Wskaźnik w panelu bocznym powinien pokazać „Serwer dostępny”.
 
@@ -81,7 +80,7 @@ Przed pracą z nowymi endpointami pobierz zmiany i uruchom wszystko ponownie:
 ```powershell
 git pull
 docker compose up -d --build --wait
-.\gradlew.bat bootRun
+.\gradlew.bat bootRun "--args=--spring.profiles.active=local"
 ```
 
 ## Najczęstsze problemy
@@ -92,6 +91,7 @@ docker compose up -d --build --wait
 | Port `5432` jest zajęty, np. przez PostgreSQL zainstalowany w Windowsie | Utwórz w katalogu backendu plik `.env` z linią `POSTGRES_PORT=5433`. Ten plik jest w `.gitignore`. |
 | PostgreSQL nie startuje, w logach jest `bash\r` albo `$'\r'` | Zrób [poprawkę końców linii](#poprawka-końców-linii). |
 | Serwer API kończy start błędem walidacji schematu | Baza jest ze starszej wersji backendu. Wykonaj `docker compose down -v` i uruchom wszystko ponownie. |
+| Swagger zwraca 401 | Serwer działa bez profilu `local`. Zatrzymaj go i uruchom komendą z punktu 2 uruchomienia. Ustawienie samej zmiennej `SPRING_PROFILES_ACTIVE` w terminalu może nie zadziałać. |
 | Gradle zgłasza brak Javy 25 | Zainstaluj JDK 25 (punkt 2 przygotowania) i otwórz nowy terminal. |
 | Frontend pokazuje „Serwer niedostępny” | Nie działa serwer API. Sprawdź terminal z `bootRun`. |
 | Frontend pokazuje „Nie udało się zalogować” | Nie działa Keycloak. Sprawdź `docker compose ps` i w razie potrzeby uruchom kontenery. |
