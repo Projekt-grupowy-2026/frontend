@@ -1,6 +1,6 @@
 # Status prac – frontend
 
-**Ostatnia aktualizacja:** 2026-12-18
+**Ostatnia aktualizacja:** 2026-12-19
 
 ## Podsumowanie
 
@@ -8,8 +8,8 @@ Prace nad frontendem ruszyły 04.12.2026, około dwóch tygodni po planowanym st
 
 | Etap | Termin wg planu | Stan |
 |---|---|---|
-| 1. Uzgodnienie podstaw i prototypy techniczne | 19.11-26.11 | w trakcie, opóźniony |
-| 2. Szkielety aplikacji i pierwsza komunikacja | 26.11-03.12 | w trakcie, opóźniony |
+| 1. Uzgodnienie podstaw i prototypy techniczne | 19.11-26.11 | zrobiony |
+| 2. Szkielety aplikacji i pierwsza komunikacja | 26.11-03.12 | zrobiony |
 | 3. Tworzenie, zapisywanie i przydzielanie trasy | 03.12-10.12 | nierozpoczęty |
 | 4. Rozpoczęcie i zakończenie przejazdu | 10.12-17.12 | nierozpoczęty |
 | 5. GPS, prędkość i mapa monitoringu | 17.12-24.12 | nierozpoczęty |
@@ -22,7 +22,7 @@ Prace nad frontendem ruszyły 04.12.2026, około dwóch tygodni po planowanym st
 - [x] Makiety widoków: lista tras, formularz trasy, przydział kierowcy, mapa monitorowania, szczegóły przejazdu, wersja na telefon ([makiety](https://claude.ai/artifact/Cq6gkDH4a83APLQ2RYWYTz)) (09.12).
 - [x] Wybór biblioteki map: MapLibre GL JS z kafelkami OpenFreeMap, [ADR 0001](adr/0001-biblioteki-aplikacji.md) (04.12).
 - [x] Prototyp mapy: punkty A–B–C i znacznik pojazdu na danych przykładowych, w `src/features/monitoring/` (16.12).
-- [ ] Uzgodnienie z backendem pól danych do formularzy i widoków (zależy od kontraktu API, backend [#5](https://github.com/Projekt-grupowy-2026/backend/issues/5)).
+- [x] Uzgodnienie z backendem pól danych do formularzy i widoków: widoki opieramy na kontrakcie API (backend [#5](https://github.com/Projekt-grupowy-2026/backend/issues/5)). Braki zgłoszone backendowi: kierowca w trasie i monitoringu, nazwa trasy i plan następnego punktu w monitoringu, planowane godziny przyjazdu przy punktach (19.12).
 
 ## Etap 2 – zadania frontendu
 
