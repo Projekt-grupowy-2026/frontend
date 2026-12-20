@@ -1,10 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { PageHeader } from '@/components/page-header'
+import { NewRoutePlanScreen } from '@/features/planning/components/new-route-plan-screen'
 
 export const Route = createFileRoute('/route-plans/new')({
-  component: NewRoutePlanPage,
+  component: NewRoutePlanScreen,
 })
-
-function NewRoutePlanPage() {
-  return <PageHeader title="Nowa trasa" description="Tu pojawi się formularz trasy." />
-}

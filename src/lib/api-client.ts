@@ -20,9 +20,16 @@ async function getAuthHeaders(): Promise<Record<string, string>> {
   return { Authorization: `Bearer ${user.access_token}` }
 }
 
-export async function apiGet<T>(path: string): Promise<T> {
+type RequestOptions = {
+  method?: 'GET' | 'POST'
+  headers?: Record<string, string>
+  body?: string
+}
+
+async function request<T>(path: string, { headers, ...options }: RequestOptions = {}): Promise<T> {
   const response = await fetch(path, {
-    headers: { Accept: 'application/json', ...(await getAuthHeaders()) },
+    ...options,
+    headers: { Accept: 'application/json', ...headers, ...(await getAuthHeaders()) },
   })
 
   if (!response.ok) {
@@ -30,4 +37,16 @@ export async function apiGet<T>(path: string): Promise<T> {
   }
 
   return (await response.json()) as T
+}
+
+export function apiGet<T>(path: string): Promise<T> {
+  return request<T>(path)
+}
+
+export function apiPost<T>(path: string, body: unknown): Promise<T> {
+  return request<T>(path, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+  })
 }

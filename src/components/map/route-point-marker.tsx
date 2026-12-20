@@ -1,18 +1,22 @@
 import { Marker } from '@vis.gl/react-maplibre'
-import type { RoutePoint } from '../types/route-point'
+import type { GeoPoint } from '@/types/geo'
+
+export type RoutePointMarkerTone = 'endpoint' | 'stop'
 
 type RoutePointMarkerProps = {
-  point: RoutePoint
+  location: GeoPoint
   label: string
+  name: string
+  tone: RoutePointMarkerTone
 }
 
-export function RoutePointMarker({ point, label }: RoutePointMarkerProps) {
-  const isStop = point.pointType === 'STOP'
+export function RoutePointMarker({ location, label, name, tone }: RoutePointMarkerProps) {
+  const isStop = tone === 'stop'
 
   return (
-    <Marker longitude={point.location.longitude} latitude={point.location.latitude}>
+    <Marker longitude={location.longitude} latitude={location.latitude}>
       <span
-        title={point.name}
+        title={name}
         style={{
           display: 'flex',
           alignItems: 'center',
