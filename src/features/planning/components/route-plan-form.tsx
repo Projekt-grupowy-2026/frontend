@@ -7,9 +7,9 @@ import { Button, buttonVariants } from '@/components/ui/button'
 import { Field, FieldError, FieldLabel } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
 import { cn } from '@/lib/utils'
+import { pointLetter } from '@/utils/point-letter'
 import { scrollIntoViewIfNeeded } from '@/utils/scroll'
 import { useRoutePointPicker } from '../hooks/use-route-point-picker'
-import { pointLetter } from '../utils/point-letter'
 import {
   createEmptyStop,
   EMPTY_ROUTE_PLAN_FORM,

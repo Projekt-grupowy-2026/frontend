@@ -1,5 +1,5 @@
 import type { GeoPoint } from '@/types/geo'
-import { pointLetter } from './point-letter'
+import { pointLetter } from '@/utils/point-letter'
 import type { RoutePlanFormInput } from './route-plan-form-schema'
 
 export type RouteFormPointPath = 'start' | 'end' | `stops.${number}`
