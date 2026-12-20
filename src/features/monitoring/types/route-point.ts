@@ -1,9 +1,8 @@
-export type RoutePointType = 'START' | 'STOP' | 'END'
+import type { GeoPoint } from '@/types/geo'
 
-export type GeoPoint = {
-  latitude: number
-  longitude: number
-}
+export type { GeoPoint }
+
+export type RoutePointType = 'START' | 'STOP' | 'END'
 
 export type RoutePoint = {
   id: string

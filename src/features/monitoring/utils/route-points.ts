@@ -1,19 +1,16 @@
+import type { RouteMapPoint } from '@/components/map/route-map'
 import type { GeoPoint, RoutePoint } from '../types/route-point'
 
-export type LngLat = [longitude: number, latitude: number]
+export function toRouteMapPoints(points: RoutePoint[]): RouteMapPoint[] {
+  const labels = getPointLabels(points)
 
-export function toLngLat(point: RoutePoint): LngLat {
-  return [point.location.longitude, point.location.latitude]
-}
-
-export function getRouteBounds(points: RoutePoint[]): [LngLat, LngLat] {
-  const longitudes = points.map((point) => point.location.longitude)
-  const latitudes = points.map((point) => point.location.latitude)
-
-  return [
-    [Math.min(...longitudes), Math.min(...latitudes)],
-    [Math.max(...longitudes), Math.max(...latitudes)],
-  ]
+  return points.map((point, index) => ({
+    id: point.id,
+    label: labels[index],
+    name: point.name,
+    location: point.location,
+    tone: point.pointType === 'STOP' ? 'stop' : 'endpoint',
+  }))
 }
 
 export function getPointLabels(points: RoutePoint[]): string[] {
