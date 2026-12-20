@@ -11,7 +11,7 @@ Prace nad frontendem ruszyły 04.12.2026, około dwóch tygodni po planowanym st
 | 1. Uzgodnienie podstaw i prototypy techniczne | 19.11-26.11 | zrobiony |
 | 2. Szkielety aplikacji i pierwsza komunikacja | 26.11-03.12 | zrobiony |
 | 3. Tworzenie, zapisywanie i przydzielanie trasy | 03.12-10.12 | w trakcie, opóźniony |
-| 4. Rozpoczęcie i zakończenie przejazdu | 10.12-17.12 | nierozpoczęty |
+| 4. Rozpoczęcie i zakończenie przejazdu | 10.12-17.12 | w trakcie, opóźniony |
 | 5. GPS, prędkość i mapa monitoringu | 17.12-24.12 | nierozpoczęty |
 | 6. Postoje, aktywny etap i orientacyjne ETA | 24.12-31.12 | nierozpoczęty |
 | 7. Test pełnego scenariusza i naprawa błędów | 31.12-07.01 | nierozpoczęty |
@@ -40,6 +40,43 @@ Prace nad frontendem ruszyły 04.12.2026, około dwóch tygodni po planowanym st
 - [x] Zapis trasy przez API: `POST /api/v1/routes` (backend [#10](https://github.com/Projekt-grupowy-2026/backend/issues/10)) (20.12).
 - [ ] Lista utworzonych planów z API zamiast danych przykładowych ([#19](https://github.com/Projekt-grupowy-2026/frontend/issues/19)).
 - [ ] Wybór kierowcy i przypisanie mu planu trasy (API gotowe w backendzie, [#11](https://github.com/Projekt-grupowy-2026/backend/issues/11)).
+
+## Etap 4 – zadania frontendu
+
+- [x] Lista przydzielonych i realizowanych przejazdów z informacją o statusie: ekran „Monitoring” z filtrem, w `src/features/monitoring/`. Kierowcy na liście nie ma, bo API go nie zwraca (zgłoszone backendowi) (20.12).
+- [x] Aktualizacje statusu pobierane z API oraz szczegóły wybranego przejazdu: odświeżanie co 10 s, ekran szczegółów pod `/trips/:id` (20.12).
+
+**Warunek przejścia:** zmiana w telefonie pojawia się w panelu dyspozytora.
+
+## Etap 5 – zadania frontendu
+
+- [ ] Mapa wybranego przejazdu z markerem ostatniej otrzymanej lokalizacji.
+- [ ] Prędkość, czas aktualizacji i jednoznaczny stan „udostępnianie wyłączone / brak aktualnych danych”.
+- [ ] Automatyczne odświeżanie danych przez proste odpytywanie API.
+
+**Warunek przejścia:** po wyłączeniu udostępniania nowe lokalizacje nie są wysyłane, a widok webowy wskazuje brak aktualnego śledzenia.
+
+## Etap 6 – zadania frontendu
+
+- [ ] Aktywny odcinek lub postój, status jego realizacji i orientacyjne ETA do kolejnego punktu.
+- [ ] Aktualizacja ekranu po zgłoszeniu postoju lub zmianie ETA, z wyraźnym oznaczeniem, że czas jest szacunkowy.
+
+**Warunek przejścia:** zdarzenie postoju zmienia status widoczny w webie, a ETA jest obliczane bez błędów blokujących działanie.
+
+## Etap 7 – zadania frontendu
+
+- [ ] Test tworzenia, przydzielania i monitoringu trasy na prawdziwych danych API.
+- [ ] Obsługa pustych list, błędów zapisu, braku lokalizacji i nieaktualnych danych.
+- [ ] Sprawdzenie, że kierowca nie ma dostępu do funkcji dyspozytora w interfejsie.
+
+**Warunek przejścia:** można powtórzyć demonstrację bez ręcznej poprawy danych w bazie podczas testu.
+
+## Etap 8 – zadania frontendu
+
+- [ ] Uporządkowane formularze, komunikaty i widok monitorowania, bez błędów krytycznych.
+- [ ] Przebieg prezentacji w panelu dyspozytora.
+
+**Warunek ukończenia:** pełna demonstracja przebiega od utworzenia planu do zakończenia przejazdu, obejmuje GPS, podstawowe postoje, ETA i kontrolę dostępu.
 
 ## Jak aktualizować ten plik
 
