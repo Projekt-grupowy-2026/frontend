@@ -14,6 +14,8 @@ type RouteStopFieldsProps = {
   letter: string
   isFirst: boolean
   isLast: boolean
+  isPicking: boolean
+  onPickOnMap: () => void
   onMoveUp: () => void
   onMoveDown: () => void
   onRemove: () => void
@@ -24,6 +26,8 @@ export function RouteStopFields({
   letter,
   isFirst,
   isLast,
+  isPicking,
+  onPickOnMap,
   onMoveUp,
   onMoveDown,
   onRemove,
@@ -78,6 +82,8 @@ export function RouteStopFields({
       tone="stop"
       location={location}
       locationError={stopErrors?.location?.message}
+      isPicking={isPicking}
+      onPickOnMap={onPickOnMap}
       actions={actions}
     >
       <Field data-invalid={Boolean(stopErrors?.name)} className="flex-[3_1_10rem]">

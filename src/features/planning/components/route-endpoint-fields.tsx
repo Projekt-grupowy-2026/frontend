@@ -7,6 +7,8 @@ import { RoutePointCard } from './route-point-card'
 type RouteEndpointFieldsProps = {
   which: 'start' | 'end'
   letter: string
+  isPicking: boolean
+  onPickOnMap: () => void
 }
 
 const TITLES = {
@@ -14,7 +16,12 @@ const TITLES = {
   end: 'Punkt końcowy',
 }
 
-export function RouteEndpointFields({ which, letter }: RouteEndpointFieldsProps) {
+export function RouteEndpointFields({
+  which,
+  letter,
+  isPicking,
+  onPickOnMap,
+}: RouteEndpointFieldsProps) {
   const {
     register,
     control,
@@ -31,6 +38,8 @@ export function RouteEndpointFields({ which, letter }: RouteEndpointFieldsProps)
       tone="endpoint"
       location={location}
       locationError={errors[which]?.location?.message}
+      isPicking={isPicking}
+      onPickOnMap={onPickOnMap}
     >
       <Field data-invalid={Boolean(nameError)} className="flex-[3_1_16rem]">
         <FieldLabel htmlFor={nameId}>Nazwa punktu</FieldLabel>

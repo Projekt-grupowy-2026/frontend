@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { Button } from '@/components/ui/button'
 import { FieldError } from '@/components/ui/field'
 import { cn } from '@/lib/utils'
 import type { GeoPoint } from '../types/route-plan'
@@ -9,6 +10,8 @@ type RoutePointCardProps = {
   tone: 'endpoint' | 'stop'
   location: GeoPoint | null
   locationError?: string
+  isPicking: boolean
+  onPickOnMap: () => void
   actions?: ReactNode
   children: ReactNode
 }
@@ -23,11 +26,18 @@ export function RoutePointCard({
   tone,
   location,
   locationError,
+  isPicking,
+  onPickOnMap,
   actions,
   children,
 }: RoutePointCardProps) {
   return (
-    <li className="flex gap-3 rounded-lg border p-4">
+    <li
+      className={cn(
+        'flex gap-3 rounded-lg border p-4 transition-colors',
+        isPicking && 'border-primary ring-1 ring-primary',
+      )}
+    >
       <span
         aria-hidden
         className={cn(
@@ -44,6 +54,15 @@ export function RoutePointCard({
             <span className="text-[13px] text-muted-foreground">
               {location ? formatLocation(location) : 'Miejsce niewskazane'}
             </span>
+            <Button
+              type="button"
+              variant="link"
+              aria-label={`Wskaż na mapie punkt ${letter}`}
+              onClick={onPickOnMap}
+              className="h-11 px-0 text-[13px] font-semibold"
+            >
+              Wskaż na mapie
+            </Button>
           </div>
           {actions}
         </div>
