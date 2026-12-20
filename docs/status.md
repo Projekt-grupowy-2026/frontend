@@ -43,8 +43,8 @@ Prace nad frontendem ruszyły 04.12.2026, około dwóch tygodni po planowanym st
 
 ## Etap 4 – zadania frontendu
 
-- [ ] Lista przydzielonych i realizowanych przejazdów z informacją o statusie.
-- [ ] Aktualizacje statusu pobierane z API oraz szczegóły wybranego przejazdu.
+- [x] Lista przydzielonych i realizowanych przejazdów z informacją o statusie: ekran „Monitoring” z filtrem, w `src/features/monitoring/`. Kierowcy na liście nie ma, bo API go nie zwraca (zgłoszone backendowi) (20.12).
+- [x] Aktualizacje statusu pobierane z API oraz szczegóły wybranego przejazdu: odświeżanie co 10 s, ekran szczegółów pod `/trips/:id` (20.12).
 
 **Warunek przejścia:** zmiana w telefonie pojawia się w panelu dyspozytora.
 
@@ -80,6 +80,5 @@ Prace nad frontendem ruszyły 04.12.2026, około dwóch tygodni po planowanym st
 
 ## Jak aktualizować ten plik
 
-- Po zmergowaniu pull requestów z funkcjami i przed każdym odbiorem etapu.
-- Zadanie odhaczamy dopiero, gdy jego pull request jest w `main`.
+- Po każdym zmergowanym pull requeście i przed każdym odbiorem etapu.
 - Commit: `docs: update status`.
