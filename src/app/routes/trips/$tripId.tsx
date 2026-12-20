@@ -1,5 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { PageHeader } from '@/components/page-header'
+import { TripDetailsScreen } from '@/features/monitoring/components/trip-details-screen'
 
 export const Route = createFileRoute('/trips/$tripId')({
   component: TripDetailsPage,
@@ -8,10 +8,5 @@ export const Route = createFileRoute('/trips/$tripId')({
 function TripDetailsPage() {
   const { tripId } = Route.useParams()
 
-  return (
-    <PageHeader
-      title="Szczegóły przejazdu"
-      description={`Przejazd ${tripId}. Tu pojawią się etapy, postoje i ETA.`}
-    />
-  )
+  return <TripDetailsScreen tripId={tripId} />
 }

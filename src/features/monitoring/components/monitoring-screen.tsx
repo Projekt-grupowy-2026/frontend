@@ -1,12 +1,12 @@
 import { useState } from 'react'
-import { TRIP_REFRESH_INTERVAL_MS, useTripRouteSummaries, useTrips } from '../hooks/use-trips'
-import { formatClockTime } from '../utils/format-trip'
+import { useTripRouteSummaries, useTrips } from '../hooks/use-trips'
 import { toTripRows, type TripRow } from '../utils/trip-rows'
 import {
   matchesTripFilter,
   TRIP_FILTERS,
   type TripFilter as TripFilterValue,
 } from '../utils/trip-status'
+import { RefreshInfo } from './refresh-info'
 import { SampleTripMap } from './sample-trip-map'
 import { TripCard } from './trip-card'
 import { TripFilter } from './trip-filter'
@@ -17,8 +17,6 @@ import {
   TripListLoading,
 } from './trip-list-states'
 
-const REFRESH_SECONDS = TRIP_REFRESH_INTERVAL_MS / 1000
-
 function countByFilter(rows: TripRow[]) {
   return Object.fromEntries(
     TRIP_FILTERS.map((filter) => [
@@ -26,23 +24,6 @@ function countByFilter(rows: TripRow[]) {
       rows.filter((row) => matchesTripFilter(row.trip.status, filter.value)).length,
     ]),
   ) as Record<TripFilterValue, number>
-}
-
-function RefreshInfo({ updatedAt, failed }: { updatedAt: number; failed: boolean }) {
-  if (failed && updatedAt > 0) {
-    return (
-      <p role="alert" className="text-destructive">
-        Nie udało się odświeżyć danych. Widzisz stan z {formatClockTime(updatedAt)}.
-      </p>
-    )
-  }
-
-  return (
-    <p className="text-muted-foreground">
-      Dane odświeżane co {REFRESH_SECONDS} s
-      {updatedAt > 0 ? `, ostatnio o ${formatClockTime(updatedAt)}` : ''}.
-    </p>
-  )
 }
 
 export function MonitoringScreen() {
