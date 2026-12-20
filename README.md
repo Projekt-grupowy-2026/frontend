@@ -17,7 +17,7 @@ Aplikacja webowa systemu logistycznego – interfejs dla **dyspozytora** oraz **
 
 ## Uruchomienie lokalne
 
-1. Uruchom backend według instrukcji w [jego repozytorium](https://github.com/Projekt-grupowy-2026/backend). Aplikacja loguje przez jego Keycloaka.
+1. Uruchom backend według [instrukcji dla frontendu](docs/uruchomienie-backendu.md). Aplikacja loguje przez jego Keycloaka.
 2. Zainstaluj zależności: `pnpm install`.
 3. Skopiuj plik `.env.example` jako `.env`. Domyślne wartości pasują do lokalnego backendu.
 4. Uruchom `pnpm dev` i wejdź na http://localhost:5173. Testowe konto dyspozytora: `dispatcher1`, hasło `dispatcher1`.
