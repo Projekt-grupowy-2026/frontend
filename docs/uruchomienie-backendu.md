@@ -75,13 +75,22 @@ Konta testowe mają hasło takie samo jak nazwa użytkownika:
 
 ## Aktualizacja backendu
 
-Przed pracą z nowymi endpointami pobierz zmiany i uruchom wszystko ponownie:
+Żeby uruchomić najnowszą wersję backendu, w jego katalogu wykonaj:
 
 ```powershell
+git checkout main
 git pull
 docker compose up -d --build --wait
 .\gradlew.bat bootRun "--args=--spring.profiles.active=local"
 ```
+
+| Komenda | Co robi |
+|---|---|
+| `git checkout main`, `git pull` | pobiera najnowszy kod backendu |
+| `docker compose up -d --build --wait` | aktualizuje bazę i Keycloaka, jeśli backend je zmienił |
+| `bootRun` | uruchamia serwer z nowym kodem, nowe tabele dodają się do bazy same, a dane zostają |
+
+Jeśli backend zmienił konta w Keycloaku albo `bootRun` kończy się błędem Flyway lub walidacji schematu, przed `bootRun` wyczyść bazę: `docker compose down -v`, a potem znowu `docker compose up -d --build --wait`. Reset usuwa wszystkie dane, a lista kierowców jest pusta, dopóki kierowcy nie zalogują się choć raz.
 
 ## Najczęstsze problemy
 
