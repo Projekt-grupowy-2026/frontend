@@ -1,4 +1,6 @@
 import type { RoutePlan } from '../types/route-plan'
+import { formatRouteDistanceKm } from './route-distance'
+import { formatRouteDrivingTime } from './route-driving-time'
 
 const stopCountRules = new Intl.PluralRules('pl')
 
@@ -16,4 +18,10 @@ export function formatStopCount(count: number) {
 export function formatRouteStopSummary(plan: RoutePlan) {
   const stops = plan.points.filter((point) => point.pointType === 'STOP').length
   return stops === 0 ? 'bez postojów' : formatStopCount(stops)
+}
+
+export function formatRoutePlanFooter(plan: RoutePlan) {
+  return [formatRouteDistanceKm(plan), formatRouteDrivingTime(plan), formatRouteStopSummary(plan)]
+    .filter(Boolean)
+    .join(', ')
 }

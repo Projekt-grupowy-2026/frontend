@@ -23,16 +23,32 @@ import { RouteStopFields } from './route-stop-fields'
 
 export type RoutePlanFormNextStep = 'list' | 'assign'
 
+type RoutePlanFormLink =
+  | { to: '/route-plans' }
+  | { to: '/route-plans/$routePlanId/assign'; params: { routePlanId: string } }
+
 type RoutePlanFormProps = {
   isSaving: boolean
   saveFailed: boolean
   onSubmit: (values: RoutePlanFormValues, nextStep: RoutePlanFormNextStep) => void
+  title?: string
+  defaultValues?: RoutePlanFormInput
+  backLink?: RoutePlanFormLink
+  cancelLink?: RoutePlanFormLink
 }
 
-export function RoutePlanForm({ isSaving, saveFailed, onSubmit }: RoutePlanFormProps) {
+export function RoutePlanForm({
+  isSaving,
+  saveFailed,
+  onSubmit,
+  title = 'Nowa trasa',
+  defaultValues = EMPTY_ROUTE_PLAN_FORM,
+  backLink = { to: '/route-plans' },
+  cancelLink = { to: '/route-plans' },
+}: RoutePlanFormProps) {
   const form = useForm<RoutePlanFormInput, unknown, RoutePlanFormValues>({
     resolver: zodResolver(routePlanFormSchema),
-    defaultValues: EMPTY_ROUTE_PLAN_FORM,
+    defaultValues,
   })
   const stops = useFieldArray({ control: form.control, name: 'stops' })
   const picker = useRoutePointPicker(
@@ -57,16 +73,16 @@ export function RoutePlanForm({ isSaving, saveFailed, onSubmit }: RoutePlanFormP
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="flex flex-col gap-1">
             <Link
-              to="/route-plans"
+              {...backLink}
               className="inline-flex w-fit items-center gap-1 text-[13px] text-muted-foreground hover:text-foreground"
             >
               <ArrowLeftIcon aria-hidden className="size-3.5" />
-              Plany tras
+              {backLink.to === '/route-plans' ? 'Plany tras' : 'Przydziel kierowcę'}
             </Link>
-            <h1 className="text-2xl font-bold">Nowa trasa</h1>
+            <h1 className="text-2xl font-bold">{title}</h1>
           </div>
           <div className="flex flex-wrap gap-2">
-            <Link to="/route-plans" className={cn(buttonVariants({ variant: 'ghost' }), 'h-11 px-4')}>
+            <Link {...cancelLink} className={cn(buttonVariants({ variant: 'ghost' }), 'h-11 px-4')}>
               Anuluj
             </Link>
             <Button

@@ -15,6 +15,7 @@ import { Route as RoutePlansIndexRouteImport } from './routes/route-plans/index'
 import { Route as RoutePlansNewRouteImport } from './routes/route-plans/new'
 import { Route as TripsTripIdRouteImport } from './routes/trips/$tripId'
 import { Route as RoutePlansRoutePlanIdAssignRouteImport } from './routes/route-plans/$routePlanId/assign'
+import { Route as RoutePlansRoutePlanIdEditRouteImport } from './routes/route-plans/$routePlanId/edit'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -47,6 +48,12 @@ const RoutePlansRoutePlanIdAssignRoute =
     path: '/route-plans/$routePlanId/assign',
     getParentRoute: () => rootRouteImport,
   } as any)
+const RoutePlansRoutePlanIdEditRoute =
+  RoutePlansRoutePlanIdEditRouteImport.update({
+    id: '/route-plans/$routePlanId/edit',
+    path: '/route-plans/$routePlanId/edit',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -55,6 +62,7 @@ export interface FileRoutesByFullPath {
   '/trips/$tripId': typeof TripsTripIdRoute
   '/route-plans/': typeof RoutePlansIndexRoute
   '/route-plans/$routePlanId/assign': typeof RoutePlansRoutePlanIdAssignRoute
+  '/route-plans/$routePlanId/edit': typeof RoutePlansRoutePlanIdEditRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -63,6 +71,7 @@ export interface FileRoutesByTo {
   '/trips/$tripId': typeof TripsTripIdRoute
   '/route-plans': typeof RoutePlansIndexRoute
   '/route-plans/$routePlanId/assign': typeof RoutePlansRoutePlanIdAssignRoute
+  '/route-plans/$routePlanId/edit': typeof RoutePlansRoutePlanIdEditRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -72,6 +81,7 @@ export interface FileRoutesById {
   '/trips/$tripId': typeof TripsTripIdRoute
   '/route-plans/': typeof RoutePlansIndexRoute
   '/route-plans/$routePlanId/assign': typeof RoutePlansRoutePlanIdAssignRoute
+  '/route-plans/$routePlanId/edit': typeof RoutePlansRoutePlanIdEditRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -82,6 +92,7 @@ export interface FileRouteTypes {
     | '/trips/$tripId'
     | '/route-plans/'
     | '/route-plans/$routePlanId/assign'
+    | '/route-plans/$routePlanId/edit'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -90,6 +101,7 @@ export interface FileRouteTypes {
     | '/trips/$tripId'
     | '/route-plans'
     | '/route-plans/$routePlanId/assign'
+    | '/route-plans/$routePlanId/edit'
   id:
     | '__root__'
     | '/'
@@ -98,6 +110,7 @@ export interface FileRouteTypes {
     | '/trips/$tripId'
     | '/route-plans/'
     | '/route-plans/$routePlanId/assign'
+    | '/route-plans/$routePlanId/edit'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -107,6 +120,7 @@ export interface RootRouteChildren {
   TripsTripIdRoute: typeof TripsTripIdRoute
   RoutePlansIndexRoute: typeof RoutePlansIndexRoute
   RoutePlansRoutePlanIdAssignRoute: typeof RoutePlansRoutePlanIdAssignRoute
+  RoutePlansRoutePlanIdEditRoute: typeof RoutePlansRoutePlanIdEditRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -153,6 +167,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RoutePlansRoutePlanIdAssignRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/route-plans/$routePlanId/edit': {
+      id: '/route-plans/$routePlanId/edit'
+      path: '/route-plans/$routePlanId/edit'
+      fullPath: '/route-plans/$routePlanId/edit'
+      preLoaderRoute: typeof RoutePlansRoutePlanIdEditRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -163,6 +184,7 @@ const rootRouteChildren: RootRouteChildren = {
   TripsTripIdRoute: TripsTripIdRoute,
   RoutePlansIndexRoute: RoutePlansIndexRoute,
   RoutePlansRoutePlanIdAssignRoute: RoutePlansRoutePlanIdAssignRoute,
+  RoutePlansRoutePlanIdEditRoute: RoutePlansRoutePlanIdEditRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -1,3 +1,4 @@
+import { Link } from '@tanstack/react-router'
 import { cn } from '@/lib/utils'
 import type { RoutePlan } from '../types/route-plan'
 import {
@@ -6,7 +7,7 @@ import {
 } from '../utils/format-route-plan'
 import { pointLetter } from '../utils/point-letter'
 import { formatRoutePointDetail } from '../utils/route-point-detail'
-import { formatRouteStopSummary } from '../utils/route-stop-summary'
+import { formatRoutePlanFooter } from '../utils/route-stop-summary'
 import { RoutePlanStatusBadge } from './route-plan-status-badge'
 
 type AssignRouteSummaryProps = {
@@ -59,7 +60,16 @@ export function AssignRouteSummary({ plan }: AssignRouteSummaryProps) {
         })}
       </ol>
 
-      <p className="mt-5 text-sm text-muted-foreground">{formatRouteStopSummary(plan)}</p>
+      <p className="mt-5 text-sm text-muted-foreground">{formatRoutePlanFooter(plan)}</p>
+      {plan.status === 'DRAFT' ? (
+        <Link
+          to="/route-plans/$routePlanId/edit"
+          params={{ routePlanId: plan.id }}
+          className="mt-3 w-fit text-sm font-medium text-primary hover:underline"
+        >
+          Edytuj trasę
+        </Link>
+      ) : null}
     </section>
   )
 }
