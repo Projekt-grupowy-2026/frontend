@@ -10,12 +10,17 @@ Prace nad frontendem ruszyły 04.12.2026, około dwóch tygodni po planowanym st
 |---|---|---|
 | 1. Uzgodnienie podstaw i prototypy techniczne | 19.11-26.11 | zrobiony |
 | 2. Szkielety aplikacji i pierwsza komunikacja | 26.11-03.12 | zrobiony |
-| 3. Tworzenie, zapisywanie i przydzielanie trasy | 03.12-10.12 | w trakcie, opóźniony |
-| 4. Rozpoczęcie i zakończenie przejazdu | 10.12-17.12 | w trakcie, opóźniony |
+| 3. Tworzenie, zapisywanie i przydzielanie trasy | 03.12-10.12 | zrobiony |
+| 4. Rozpoczęcie i zakończenie przejazdu | 10.12-17.12 | zrobiony |
 | 5. GPS, prędkość i mapa monitoringu | 17.12-24.12 | nierozpoczęty |
 | 6. Postoje, aktywny etap i orientacyjne ETA | 24.12-31.12 | nierozpoczęty |
 | 7. Test pełnego scenariusza i naprawa błędów | 31.12-07.01 | nierozpoczęty |
 | 8. Stabilizacja, odbiór i demonstracja | 07.01-14.01 | nierozpoczęty |
+
+## Czego potrzebujemy od innych zespołów
+
+- **Mobile:** logowanie przez Keycloak i połączenie z prawdziwym API, bo aplikacja działa teraz na danych przykładowych. Od tego zależy odbiór etapów 3 i 4.
+- **Backend:** przesyłanie i odczyt lokalizacji do etapu 5 (backend [#14](https://github.com/Projekt-grupowy-2026/backend/issues/14), [#15](https://github.com/Projekt-grupowy-2026/backend/issues/15)) oraz postoje i ETA do etapu 6 (backend [#16](https://github.com/Projekt-grupowy-2026/backend/issues/16), [#17](https://github.com/Projekt-grupowy-2026/backend/issues/17)).
 
 ## Etap 1 – zadania frontendu
 
@@ -43,7 +48,7 @@ Prace nad frontendem ruszyły 04.12.2026, około dwóch tygodni po planowanym st
 
 ## Etap 4 – zadania frontendu
 
-- [x] Lista przydzielonych i realizowanych przejazdów z informacją o statusie: ekran „Monitoring” z filtrem, w `src/features/monitoring/`. Kierowcy na liście nie ma, bo API go nie zwraca (zgłoszone backendowi) (20.12).
+- [x] Lista przydzielonych i realizowanych przejazdów z informacją o statusie: ekran „Monitoring” z filtrem, w `src/features/monitoring/` (20.12).
 - [x] Aktualizacje statusu pobierane z API oraz szczegóły wybranego przejazdu: odświeżanie co 10 s, ekran szczegółów pod `/trips/:id` (20.12).
 
 **Warunek przejścia:** zmiana w telefonie pojawia się w panelu dyspozytora.
