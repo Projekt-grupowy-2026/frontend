@@ -1,5 +1,5 @@
 import type { RoutePlansFiltersState } from '../types/route-plans-filters'
-import { routeListStatusLabel } from '../utils/format-route-plan'
+import { routePlanStatusLabel } from '../utils/format-route-plan'
 
 export type { RoutePlansFiltersState }
 
@@ -8,13 +8,7 @@ type RoutePlansFiltersProps = {
   onChange: (next: RoutePlansFiltersState) => void
 }
 
-const STATUS_OPTIONS: Array<RoutePlansFiltersState['status']> = [
-  'ALL',
-  'IN_PROGRESS',
-  'ASSIGNED',
-  'DRAFT',
-  'COMPLETED',
-]
+const STATUS_OPTIONS: Array<RoutePlansFiltersState['status']> = ['ALL', 'DRAFT', 'ASSIGNED']
 
 const fieldClassName =
   'h-10 w-full rounded-lg border border-input bg-card px-3 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50'
@@ -28,7 +22,7 @@ export function RoutePlansFilters({ value, onChange }: RoutePlansFiltersProps) {
           type="search"
           value={value.query}
           onChange={(event) => onChange({ ...value, query: event.target.value })}
-          placeholder="Nazwa trasy, punkt lub kierowca"
+          placeholder="Nazwa trasy lub punkt"
           className={fieldClassName}
         />
       </label>
@@ -44,7 +38,7 @@ export function RoutePlansFilters({ value, onChange }: RoutePlansFiltersProps) {
         >
           {STATUS_OPTIONS.map((option) => (
             <option key={option} value={option}>
-              {option === 'ALL' ? 'Wszystkie' : routeListStatusLabel(option)}
+              {option === 'ALL' ? 'Wszystkie' : routePlanStatusLabel(option)}
             </option>
           ))}
         </select>

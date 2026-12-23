@@ -1,23 +1,22 @@
-import type { RouteListRow } from '../types/route-list-row'
+import type { RoutePlan } from '../types/route-plan'
 
-export function summarizeRouteList(rows: RouteListRow[]) {
-  const inProgress = rows.filter((row) => row.displayStatus === 'IN_PROGRESS').length
-  const withoutDriver = rows.filter((row) => row.driver === null).length
+const routeCountRules = new Intl.PluralRules('pl')
 
-  return {
-    total: rows.length,
-    inProgress,
-    withoutDriver,
+export function formatRouteCount(count: number) {
+  switch (routeCountRules.select(count)) {
+    case 'one':
+      return `${count} trasa`
+    case 'few':
+      return `${count} trasy`
+    default:
+      return `${count} tras`
   }
 }
 
-export function formatRouteListSummary(rows: RouteListRow[]) {
-  const { total, inProgress, withoutDriver } = summarizeRouteList(rows)
-  const parts = [`${total} ${total === 1 ? 'trasa' : 'tras'}`]
+export function formatRouteListSummary(plans: RoutePlan[]) {
+  const withoutDriver = plans.filter((plan) => plan.status === 'DRAFT').length
+  const parts = [formatRouteCount(plans.length)]
 
-  if (inProgress > 0) {
-    parts.push(`${inProgress} w trakcie`)
-  }
   if (withoutDriver > 0) {
     parts.push(`${withoutDriver} bez kierowcy`)
   }

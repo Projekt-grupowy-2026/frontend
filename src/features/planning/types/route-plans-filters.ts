@@ -1,7 +1,7 @@
-import type { RouteListDisplayStatus } from './route-list-row'
+import type { RoutePlanStatus } from './route-plan'
 
 export type RoutePlansFiltersState = {
   query: string
-  status: 'ALL' | RouteListDisplayStatus
+  status: 'ALL' | RoutePlanStatus
   day: string
 }

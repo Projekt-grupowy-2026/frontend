@@ -1,5 +1,4 @@
-import type { RouteListDisplayStatus } from '../types/route-list-row'
-import type { RoutePoint } from '../types/route-plan'
+import type { RoutePlan, RoutePlanStatus, RoutePoint } from '../types/route-plan'
 
 const timeFormatter = new Intl.DateTimeFormat('pl-PL', {
   hour: '2-digit',
@@ -34,15 +33,19 @@ export function formatRoutePointsPath(points: RoutePoint[]) {
     .join(' → ')
 }
 
-export function routeListStatusLabel(status: RouteListDisplayStatus) {
+export function routePlanStatusLabel(status: RoutePlanStatus) {
   switch (status) {
-    case 'IN_PROGRESS':
-      return 'W trakcie'
-    case 'ASSIGNED':
-      return 'Przydzielona'
     case 'DRAFT':
       return 'Szkic'
-    case 'COMPLETED':
-      return 'Zakończona'
+    case 'ASSIGNED':
+      return 'Przydzielona'
   }
+}
+
+/** Pierwszy punkt po starcie — na liście jako „następny” planowany punkt. */
+export function getNextPlannedPoint(plan: RoutePlan): RoutePoint | undefined {
+  return plan.points
+    .slice()
+    .sort((a, b) => a.sequence - b.sequence)
+    .find((point) => point.pointType !== 'START')
 }

@@ -1,14 +1,14 @@
-import type { RouteListRow } from '../types/route-list-row'
+import type { RoutePlan } from '../types/route-plan'
 import { RoutePlanListItem } from './route-plan-list-item'
 
 type RoutePlanListProps = {
-  rows: RouteListRow[]
+  plans: RoutePlan[]
 }
 
-export function RoutePlanList({ rows }: RoutePlanListProps) {
+export function RoutePlanList({ plans }: RoutePlanListProps) {
   return (
     <div className="overflow-x-auto rounded-xl border border-border bg-card">
-      <table className="w-full min-w-[56rem] border-collapse text-left text-sm">
+      <table className="w-full min-w-[48rem] border-collapse text-left text-sm">
         <thead>
           <tr className="border-b border-border bg-muted/50 text-xs font-medium tracking-wide text-muted-foreground uppercase">
             <th scope="col" className="px-4 py-3 font-medium">
@@ -16,9 +16,6 @@ export function RoutePlanList({ rows }: RoutePlanListProps) {
             </th>
             <th scope="col" className="px-4 py-3 font-medium">
               Start
-            </th>
-            <th scope="col" className="px-4 py-3 font-medium">
-              Kierowca
             </th>
             <th scope="col" className="px-4 py-3 font-medium">
               Status
@@ -32,8 +29,8 @@ export function RoutePlanList({ rows }: RoutePlanListProps) {
           </tr>
         </thead>
         <tbody>
-          {rows.map((row) => (
-            <RoutePlanListItem key={row.plan.id} row={row} />
+          {plans.map((plan) => (
+            <RoutePlanListItem key={plan.id} plan={plan} />
           ))}
         </tbody>
       </table>

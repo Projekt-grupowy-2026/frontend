@@ -1,16 +1,14 @@
 import { cn } from '@/lib/utils'
-import type { RouteListDisplayStatus } from '../types/route-list-row'
-import { routeListStatusLabel } from '../utils/format-route-plan'
+import type { RoutePlanStatus } from '../types/route-plan'
+import { routePlanStatusLabel } from '../utils/format-route-plan'
 
-const STATUS_CLASS: Record<RouteListDisplayStatus, string> = {
-  IN_PROGRESS: 'bg-primary text-primary-foreground',
-  ASSIGNED: 'border border-primary/40 bg-accent text-foreground',
+const STATUS_CLASS: Record<RoutePlanStatus, string> = {
   DRAFT: 'bg-secondary text-secondary-foreground',
-  COMPLETED: 'bg-success text-success-foreground',
+  ASSIGNED: 'border border-primary/40 bg-accent text-foreground',
 }
 
 type RoutePlanStatusBadgeProps = {
-  status: RouteListDisplayStatus
+  status: RoutePlanStatus
 }
 
 export function RoutePlanStatusBadge({ status }: RoutePlanStatusBadgeProps) {
@@ -21,7 +19,7 @@ export function RoutePlanStatusBadge({ status }: RoutePlanStatusBadgeProps) {
         STATUS_CLASS[status],
       )}
     >
-      {routeListStatusLabel(status)}
+      {routePlanStatusLabel(status)}
     </span>
   )
 }
