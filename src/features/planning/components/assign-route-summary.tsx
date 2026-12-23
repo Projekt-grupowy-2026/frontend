@@ -1,11 +1,11 @@
 import { Link } from '@tanstack/react-router'
 import { cn } from '@/lib/utils'
+import { pointLetter } from '@/utils/point-letter'
 import type { RoutePlan } from '../types/route-plan'
 import {
   formatRouteFullDate,
   formatRouteTimeRange,
 } from '../utils/format-route-plan'
-import { pointLetter } from '../utils/point-letter'
 import { formatRoutePointDetail } from '../utils/route-point-detail'
 import { formatRoutePlanFooter } from '../utils/route-stop-summary'
 import { RoutePlanStatusBadge } from './route-plan-status-badge'
