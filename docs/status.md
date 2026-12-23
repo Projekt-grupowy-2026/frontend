@@ -1,6 +1,6 @@
 # Status prac – frontend
 
-**Ostatnia aktualizacja:** 2026-12-20
+**Ostatnia aktualizacja:** 2026-12-23
 
 ## Podsumowanie
 
@@ -38,7 +38,7 @@ Prace nad frontendem ruszyły 04.12.2026, około dwóch tygodni po planowanym st
 
 - [x] Formularz trasy: nazwa, data i godzina startu, uporządkowane punkty wskazywane na mapie, postoje z rodzajem i czasem, w `src/features/planning/`. Godzin przy punktach nie ma, bo API ich nie przyjmuje (zgłoszone backendowi) (20.12).
 - [x] Zapis trasy przez API: `POST /api/v1/routes` (backend [#10](https://github.com/Projekt-grupowy-2026/backend/issues/10)) (20.12).
-- [ ] Lista utworzonych planów z API zamiast danych przykładowych ([#19](https://github.com/Projekt-grupowy-2026/frontend/issues/19)).
+- [x] Lista utworzonych planów z API zamiast danych przykładowych (`GET /api/v1/routes`, [#19](https://github.com/Projekt-grupowy-2026/frontend/issues/19)) (23.12).
 - [ ] Wybór kierowcy i przypisanie mu planu trasy (API gotowe w backendzie, [#11](https://github.com/Projekt-grupowy-2026/backend/issues/11)).
 
 ## Etap 4 – zadania frontendu
