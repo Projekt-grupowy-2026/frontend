@@ -11,6 +11,12 @@ const dayMonthFormatter = new Intl.DateTimeFormat('pl-PL', {
   month: '2-digit',
 })
 
+const fullDateFormatter = new Intl.DateTimeFormat('pl-PL', {
+  day: '2-digit',
+  month: '2-digit',
+  year: 'numeric',
+})
+
 export function formatRouteStartTime(value: string | null) {
   if (!value) return '—'
   const date = new Date(value)
@@ -23,6 +29,22 @@ export function formatRouteStartDate(value: string | null) {
   const date = new Date(value)
   if (Number.isNaN(date.getTime())) return '—'
   return dayMonthFormatter.format(date)
+}
+
+export function formatRouteFullDate(value: string | null) {
+  if (!value) return '—'
+  const date = new Date(value)
+  if (Number.isNaN(date.getTime())) return '—'
+  return fullDateFormatter.format(date)
+}
+
+export function formatRouteTimeRange(start: string | null, end: string | null) {
+  const startTime = formatRouteStartTime(start)
+  const endTime = formatRouteStartTime(end)
+  if (startTime === '—' && endTime === '—') return '—'
+  if (endTime === '—') return startTime
+  if (startTime === '—') return endTime
+  return `${startTime}–${endTime}`
 }
 
 export function formatRoutePointsPath(points: RoutePoint[]) {
