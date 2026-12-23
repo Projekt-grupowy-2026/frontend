@@ -3,32 +3,29 @@ import { Link } from '@tanstack/react-router'
 import { PlusIcon } from 'lucide-react'
 import { buttonVariants } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
-import { useRoutePlans, type RoutePlansDemoState } from '../hooks/use-route-plans'
+import { useRoutePlans } from '../hooks/use-route-plans'
 import type { RoutePlansFiltersState } from '../types/route-plans-filters'
-import { filterRouteListRows } from '../utils/filter-route-list'
+import { filterRoutePlans } from '../utils/filter-route-list'
 import { formatRouteListSummary } from '../utils/route-list-summary'
 import { RoutePlanList } from './route-plan-list'
 import { RoutePlansEmpty } from './route-plans-empty'
 import { RoutePlansError } from './route-plans-error'
 import { RoutePlansFilters } from './route-plans-filters'
 import { RoutePlansLoading } from './route-plans-loading'
-
-type RoutePlansScreenProps = {
-  demo?: RoutePlansDemoState
-}
+import { RoutePlansNoResults } from './route-plans-no-results'
 
 const INITIAL_FILTERS: RoutePlansFiltersState = {
   query: '',
   status: 'ALL',
-  day: '2026-12-12',
+  day: '',
 }
 
-export function RoutePlansScreen({ demo }: RoutePlansScreenProps) {
-  const { status, data, error, refetch } = useRoutePlans(demo)
+export function RoutePlansScreen() {
+  const { status, data, error, refetch } = useRoutePlans()
   const [filters, setFilters] = useState<RoutePlansFiltersState>(INITIAL_FILTERS)
 
-  const filteredRows = useMemo(
-    () => (data ? filterRouteListRows(data, filters) : []),
+  const filteredPlans = useMemo(
+    () => (data ? filterRoutePlans(data, filters) : []),
     [data, filters],
   )
 
@@ -36,6 +33,9 @@ export function RoutePlansScreen({ demo }: RoutePlansScreenProps) {
     status === 'success' && data.length > 0
       ? formatRouteListSummary(data)
       : 'Lista planów tras dyspozytora'
+
+  const errorMessage =
+    error instanceof Error ? error.message : 'Nie udało się pobrać listy planów tras.'
 
   return (
     <div className="flex flex-1 flex-col gap-6">
@@ -59,14 +59,17 @@ export function RoutePlansScreen({ demo }: RoutePlansScreenProps) {
 
       {status === 'pending' ? <RoutePlansLoading /> : null}
       {status === 'error' ? (
-        <RoutePlansError message={error.message} onRetry={refetch} />
+        <RoutePlansError message={errorMessage} onRetry={() => void refetch()} />
       ) : null}
-      {status === 'success' && filteredRows.length === 0 ? <RoutePlansEmpty /> : null}
-      {status === 'success' && filteredRows.length > 0 ? (
+      {status === 'success' && data.length === 0 ? <RoutePlansEmpty /> : null}
+      {status === 'success' && data.length > 0 && filteredPlans.length === 0 ? (
+        <RoutePlansNoResults onClearFilters={() => setFilters(INITIAL_FILTERS)} />
+      ) : null}
+      {status === 'success' && filteredPlans.length > 0 ? (
         <>
-          <RoutePlanList rows={filteredRows} />
+          <RoutePlanList plans={filteredPlans} />
           <p className="text-xs text-muted-foreground">
-            Pokazano {filteredRows.length} z {data.length} tras.
+            Pokazano {filteredPlans.length} z {data.length} tras.
           </p>
         </>
       ) : null}

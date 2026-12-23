@@ -1,19 +1,20 @@
 import { Link } from '@tanstack/react-router'
 import { ChevronRightIcon } from 'lucide-react'
-import type { RouteListRow } from '../types/route-list-row'
+import type { RoutePlan } from '../types/route-plan'
 import {
   formatRoutePointsPath,
   formatRouteStartDate,
   formatRouteStartTime,
+  getNextPlannedPoint,
 } from '../utils/format-route-plan'
 import { RoutePlanStatusBadge } from './route-plan-status-badge'
 
 type RoutePlanListItemProps = {
-  row: RouteListRow
+  plan: RoutePlan
 }
 
-export function RoutePlanListItem({ row }: RoutePlanListItemProps) {
-  const { plan, displayStatus, driver, nextPoint } = row
+export function RoutePlanListItem({ plan }: RoutePlanListItemProps) {
+  const nextPoint = getNextPlannedPoint(plan)
 
   return (
     <tr className="border-b border-border last:border-b-0 hover:bg-muted/40">
@@ -34,17 +35,11 @@ export function RoutePlanListItem({ row }: RoutePlanListItemProps) {
       </td>
 
       <td className="px-4 py-3.5 align-middle">
-        {driver ? (
-          <div className="flex items-center gap-2.5">
-            <span
-              aria-hidden
-              className="flex size-8 shrink-0 items-center justify-center rounded-full bg-accent text-xs font-semibold text-accent-foreground"
-            >
-              {driver.initials}
-            </span>
-            <span className="truncate font-medium text-foreground">{driver.name}</span>
-          </div>
-        ) : (
+        <RoutePlanStatusBadge status={plan.status} />
+      </td>
+
+      <td className="px-4 py-3.5 align-middle">
+        {plan.status === 'DRAFT' ? (
           <Link
             to="/route-plans/$routePlanId/assign"
             params={{ routePlanId: plan.id }}
@@ -52,31 +47,16 @@ export function RoutePlanListItem({ row }: RoutePlanListItemProps) {
           >
             + Przydziel kierowcę
           </Link>
+        ) : nextPoint ? (
+          <div className="min-w-0">
+            <p className="truncate font-medium text-foreground">{nextPoint.name}</p>
+            <p className="mt-0.5 text-xs text-muted-foreground">
+              {formatRouteStartTime(nextPoint.plannedArrivalAt)}
+            </p>
+          </div>
+        ) : (
+          <p className="text-sm text-muted-foreground">—</p>
         )}
-      </td>
-
-      <td className="px-4 py-3.5 align-middle">
-        <RoutePlanStatusBadge status={displayStatus} />
-      </td>
-
-      <td className="px-4 py-3.5 align-middle">
-        <div className="min-w-0">
-          {displayStatus === 'DRAFT' ? (
-            <p className="text-sm text-muted-foreground">{nextPoint.detail}</p>
-          ) : (
-            <>
-              <p className="truncate font-medium text-foreground">{nextPoint.name}</p>
-              <p className="mt-0.5 flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground">
-                <span>{nextPoint.detail}</span>
-                {nextPoint.delayMinutes ? (
-                  <span className="rounded-md bg-warning px-1.5 py-0.5 font-medium text-warning-foreground">
-                    +{nextPoint.delayMinutes} min
-                  </span>
-                ) : null}
-              </p>
-            </>
-          )}
-        </div>
       </td>
 
       <td className="px-3 py-3.5 align-middle">

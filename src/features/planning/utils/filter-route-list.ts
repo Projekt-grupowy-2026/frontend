@@ -1,24 +1,28 @@
-import type { RouteListRow } from '../types/route-list-row'
+import type { RoutePlan } from '../types/route-plan'
 import type { RoutePlansFiltersState } from '../types/route-plans-filters'
 import { formatRoutePointsPath } from './format-route-plan'
 
-function toDayKey(iso: string | null) {
+function toLocalDayKey(iso: string | null) {
   if (!iso) return null
   const date = new Date(iso)
   if (Number.isNaN(date.getTime())) return null
-  return date.toISOString().slice(0, 10)
+
+  const year = date.getFullYear()
+  const month = String(date.getMonth() + 1).padStart(2, '0')
+  const day = String(date.getDate()).padStart(2, '0')
+  return `${year}-${month}-${day}`
 }
 
-export function filterRouteListRows(rows: RouteListRow[], filters: RoutePlansFiltersState) {
+export function filterRoutePlans(plans: RoutePlan[], filters: RoutePlansFiltersState) {
   const query = filters.query.trim().toLowerCase()
 
-  return rows.filter((row) => {
-    if (filters.status !== 'ALL' && row.displayStatus !== filters.status) {
+  return plans.filter((plan) => {
+    if (filters.status !== 'ALL' && plan.status !== filters.status) {
       return false
     }
 
     if (filters.day) {
-      const startDay = toDayKey(row.plan.plannedStartAt)
+      const startDay = toLocalDayKey(plan.plannedStartAt)
       if (startDay !== filters.day) {
         return false
       }
@@ -28,15 +32,7 @@ export function filterRouteListRows(rows: RouteListRow[], filters: RoutePlansFil
       return true
     }
 
-    const haystack = [
-      row.plan.name,
-      formatRoutePointsPath(row.plan.points),
-      row.driver?.name ?? '',
-      row.nextPoint.name,
-    ]
-      .join(' ')
-      .toLowerCase()
-
+    const haystack = [plan.name, formatRoutePointsPath(plan.points)].join(' ').toLowerCase()
     return haystack.includes(query)
   })
 }
